@@ -17,6 +17,17 @@
             display: block;
             cursor: crosshair;
         }
+        /* Subtle impact screen shake */
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-4px, 3px); }
+            40% { transform: translate(4px, -3px); }
+            60% { transform: translate(-3px, -2px); }
+            80% { transform: translate(3px, 2px); }
+        }
+        .shake {
+            animation: shake 0.14s cubic-bezier(.36,.07,.19,.97) both;
+        }
         .ui {
             position: fixed;
             bottom: 20px;
@@ -30,6 +41,13 @@
             border-radius: 30px;
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+        .ui.slowmo-active {
+            border-color: rgba(56, 189, 248, 0.7);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            color: #e0f2fe;
         }
         button {
             background: rgba(255, 255, 255, 0.15);
@@ -46,8 +64,8 @@
 </head>
 <body>
     <canvas id="glassCanvas"></canvas>
-    <div class="ui">
-        <span>Move cursor fast or click to shatter glass</span>
+    <div class="ui" id="uiBar">
+        <span id="statusText">Swipe fast or click to shatter • Hold <b>Space</b> for Slow-Mo</span>
         <button id="resetBtn">Repair Glass</button>
     </div>
     <script src="shatter.js"></script>
